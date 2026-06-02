@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+
+:root {
+    --bg-color: #0f0f0f; /* Deep dark background */
+    --card-bg: #1a1a1a;
+    --accent: #007bff;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-family: 'Pixelify Sans', cursive !important;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-rendering: pixelated;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+}
+
+/* The "Glass" Effect for the Nav */
+.glass-nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 100;
+}
+
+/* Simple Masonry Grid */
+.gallery-container {
+    display: grid;
+    /* This creates as many columns as will fit, at least 300px wide each */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 40px 5%;
+}
+
+/* 1. The Container */
+.image-card {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--card-bg);
+    line-height: 0;
+    transition: transform 0.3s ease;
+}
+
+.image-card:hover {
+    transform: translateY(-5px);
+    /* This adds a soft, sleek white glow */
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+    /* Optional: brighten the border slightly on hover */
+    outline: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.image-card img {
+    width: 100%;
+    /* This forces every card to be a perfect 4:5 vertical rectangle */
+    aspect-ratio: 4/5; 
+    display: block;
+    /* 'cover' crops the image so it fills the box without stretching */
+    object-fit: cover; 
+    background-color: #222; /* Dark placeholder while loading */
+    border-radius: 12px;
+}
+
+/* 3. The Hover Overlay */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); 
+    display: flex;
+    align-items: flex-end; 
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    box-sizing: border-box;
+}
+
+.image-card:hover .overlay {
+    opacity: 1;
+}
+
+/* 4. The Sleek Button */
+.download-btn {
+    background: white;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.download-btn:hover {
+    background: #e0e0e0;
+    transform: scale(1.05);
+}
+
+/* Upload Button Styling */
+.btn-primary {
+    background: white;
+    color: black;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.site-footer {
+    padding: 40px 20px;
+    background-color: #0a0a0a;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    margin-top: 50px;
+}
+
+.footer-content p {
+    color: #666;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin: 5px 0;
+}
+
+.branding {
+    color: #fff !important;
+    font-weight: bold;
+    text-transform: uppercase;
+}
